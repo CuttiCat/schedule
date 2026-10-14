@@ -1,0 +1,70 @@
+image: node:22.18
+
+# Store in the job workdir: GitFlic only caches paths inside the job.
+# Cache key has no lockfile checksum — GitFlic does not hash it.
+variables:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+  NODE_OPTIONS: "--dns-result-order=ipv4first"
+
+stages:
+  - lint
+  - verify
+  - publish
+
+cache:
+  key:
+    - pnpm-3
+  paths:
+    - .pnpm-store
+
+before_script:
+  # npmjs from GitFlic runners is flaky; npmmirror is the fallback.
+  - |
+    corepack enable || true
+    corepack prepare pnpm@10.17.0 --activate \
+      || COREPACK_NPM_REGISTRY=https://registry.npmmirror.com corepack prepare pnpm@10.17.0 --activate \
+      || npm install -g pnpm@10.17.0 --registry https://registry.npmmirror.com --fetch-retries=5 \
+      || npm install -g pnpm@10.17.0 --fetch-retries=5
+  - mkdir -p .pnpm-store
+  # Biome uses .gitignore (vcs.useIgnoreFile). The store lives in the job workdir.
+  - |
+    grep -qxF '.pnpm-store/' .gitignore 2>/dev/null || echo '.pnpm-store/' >> .gitignore
+  - pnpm config set store-dir "$(pwd)/.pnpm-store"
+  - |
+    pnpm install --frozen-lockfile \
+      || (rm -rf .pnpm-store node_modules && pnpm install --frozen-lockfile) \
+      || pnpm install --frozen-lockfile --registry https://registry.npmmirror.com
+  # GitFlic cache strips +x from binaries (biome → EACCES).
+  - chmod -R a+X node_modules/.bin 2>/dev/null || true
+  - find node_modules -type f -name biome -exec chmod +x {} + 2>/dev/null || true
+
+lint:
+  stage: lint
+  script:
+    - pnpm run lint
+
+test:
+  stage: verify
+  needs: [lint]
+  script:
+    - pnpm run test
+
+build:
+  stage: verify
+  needs: [lint]
+  script:
+    - pnpm run build
+  artifacts:
+    paths:
+      - dist/
+
+publish:
+  stage: publish
+  needs: [test, build]
+  script:
+    - |
+      echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > .npmrc
+
+    - pnpm publish --access public --no-git-checks
+  rules:
+    - if: $CI_COMMIT_TAG
