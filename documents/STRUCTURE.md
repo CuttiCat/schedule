@@ -104,7 +104,8 @@ has a duration. Priority is optional. Built as an ESM module via tsdown. Source 
   `isolatedDeclarations`
 - **tsdown.config.ts** — entry `lib/index.ts`, output `dist/`, ESM + `.d.ts`
 - **biome.json** — lint and format (Markdown formatter off)
-- **pnpm-workspace.yaml** — pnpm dependency permissions; tsdown agent skills are denied
+- **pnpm-workspace.yaml** — pnpm dependency permissions; tsdown agent skills are denied;
+  `@cutticat/*` skips the one-day `minimumReleaseAge` delay, since our own CI publishes it
 - **.markdownlint.json** — Markdown line length **100** (MD013); see
   [STYLE_GUIDE.md](STYLE_GUIDE.md#markdown)
 - **.vscode/settings.json** — shared VS Code settings
