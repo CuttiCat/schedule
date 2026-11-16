@@ -30,13 +30,13 @@ export class IntervalIndex<T> implements RangeIndex<DeepReadonly<T>> {
   // Fields
 
   /** Ranges by start. Equal starts keep their input order. */
-  private readonly _entries: readonly Readonly<Entry<T>>[]
+  readonly #entries: readonly Readonly<Entry<T>>[]
 
   /** Start of each entry, for the binary search. */
-  private readonly _starts: readonly number[]
+  readonly #starts: readonly number[]
 
   /** Longest duration. */
-  private readonly _maxDuration: number
+  readonly #maxDuration: number
 
   // Constructor
 
@@ -62,9 +62,9 @@ export class IntervalIndex<T> implements RangeIndex<DeepReadonly<T>> {
 
     entries.sort((left, right) => left.start - right.start)
 
-    this._entries = entries
-    this._starts = entries.map(entry => entry.start)
-    this._maxDuration = entries.reduce((max, entry) => Math.max(max, entry.duration), 0)
+    this.#entries = entries
+    this.#starts = entries.map(entry => entry.start)
+    this.#maxDuration = entries.reduce((max, entry) => Math.max(max, entry.duration), 0)
   }
 
   // Methods
@@ -79,10 +79,10 @@ export class IntervalIndex<T> implements RangeIndex<DeepReadonly<T>> {
    * @returns Matching items, in start order.
    */
   find(window: QueryWindow): DeepReadonly<T>[] {
-    const lower = countAtMost(this._starts, window.start - this._maxDuration)
-    const upper = countAtMost(this._starts, window.end)
+    const lower = countAtMost(this.#starts, window.start - this.#maxDuration)
+    const upper = countAtMost(this.#starts, window.end)
 
-    return this._entries
+    return this.#entries
       .slice(lower, upper)
       .filter(entry => window.meets(entry.start, entry.duration))
       .map(entry => entry.item)

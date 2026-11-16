@@ -14,7 +14,7 @@ import type { RangeIndex } from "./RangeIndex.ts"
 export class OneTimeEventsIndex implements RangeIndex<EventOccurrence<OneTimeEvent>> {
   // Fields
 
-  private readonly _events: IntervalIndex<OneTimeEvent>
+  readonly #events: IntervalIndex<OneTimeEvent>
 
   // Constructor
 
@@ -27,7 +27,7 @@ export class OneTimeEventsIndex implements RangeIndex<EventOccurrence<OneTimeEve
    * @param schedule - Normalized schedule.
    */
   constructor(schedule: DeepReadonly<Schedule>) {
-    this._events = new IntervalIndex({
+    this.#events = new IntervalIndex({
       items: schedule.events.filter(
         (event): event is DeepReadonly<OneTimeEvent> => !("repeat" in event)
       ),
@@ -50,6 +50,6 @@ export class OneTimeEventsIndex implements RangeIndex<EventOccurrence<OneTimeEve
    * place in the schedule.
    */
   find(window: QueryWindow): EventOccurrence<OneTimeEvent>[] {
-    return this._events.find(window).map(event => ({ event, startMs: event.timestampMs }))
+    return this.#events.find(window).map(event => ({ event, startMs: event.timestampMs }))
   }
 }

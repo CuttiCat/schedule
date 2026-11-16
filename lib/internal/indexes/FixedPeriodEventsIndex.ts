@@ -45,8 +45,8 @@ const periods: readonly Readonly<Period>[] = [
 export class FixedPeriodEventsIndex implements RangeIndex<EventOccurrence<FixedPeriodEvent>> {
   // Fields
 
-  private readonly _timeZone: string
-  private readonly _circles: readonly Readonly<Circle>[]
+  readonly #timeZone: string
+  readonly #circles: readonly Readonly<Circle>[]
 
   // Constructor
 
@@ -58,8 +58,8 @@ export class FixedPeriodEventsIndex implements RangeIndex<EventOccurrence<FixedP
    * @param schedule - Normalized schedule.
    */
   constructor(schedule: DeepReadonly<Schedule>) {
-    this._timeZone = schedule.timeZone
-    this._circles = periods.map(period => {
+    this.#timeZone = schedule.timeZone
+    this.#circles = periods.map(period => {
       const events = schedule.events.filter(
         (event): event is DeepReadonly<FixedPeriodEvent> =>
           "repeat" in event && event.repeat === period.repeat
@@ -91,10 +91,10 @@ export class FixedPeriodEventsIndex implements RangeIndex<EventOccurrence<FixedP
    * @returns Matching occurrences, in no particular order.
    */
   find(window: QueryWindow): EventOccurrence<FixedPeriodEvent>[] {
-    return this._circles.flatMap(({ starts, lookback }) =>
+    return this.#circles.flatMap(({ starts, lookback }) =>
       starts
-        .find(wallWindow(this._timeZone, window, lookback))
-        .flatMap(hit => occurrencesAt(this._timeZone, hit.item, hit.start, window))
+        .find(wallWindow(this.#timeZone, window, lookback))
+        .flatMap(hit => occurrencesAt(this.#timeZone, hit.item, hit.start, window))
     )
   }
 }

@@ -45,8 +45,8 @@ type Track = {
 export class VariablePeriodEventsIndex implements RangeIndex<EventOccurrence<VariablePeriodEvent>> {
   // Fields
 
-  private readonly _timeZone: string
-  private readonly _tracks: readonly Readonly<Track>[]
+  readonly #timeZone: string
+  readonly #tracks: readonly Readonly<Track>[]
 
   // Constructor
 
@@ -75,8 +75,8 @@ export class VariablePeriodEventsIndex implements RangeIndex<EventOccurrence<Var
       groups.set(key, group)
     }
 
-    this._timeZone = schedule.timeZone
-    this._tracks = [...groups.values()].map(({ anchors, events }) => ({
+    this.#timeZone = schedule.timeZone
+    this.#tracks = [...groups.values()].map(({ anchors, events }) => ({
       anchors,
       starts: new AnchoredIndex({
         items: events,
@@ -104,11 +104,11 @@ export class VariablePeriodEventsIndex implements RangeIndex<EventOccurrence<Var
    * @returns Matching occurrences, in no particular order.
    */
   find(window: QueryWindow): EventOccurrence<VariablePeriodEvent>[] {
-    return this._tracks.flatMap(({ anchors, starts, lookback }) =>
+    return this.#tracks.flatMap(({ anchors, starts, lookback }) =>
       starts
-        .find(wallWindow(this._timeZone, window, lookback))
+        .find(wallWindow(this.#timeZone, window, lookback))
         .filter(hit => fits(anchors, hit.index, hit.item.offsetMs))
-        .flatMap(hit => occurrencesAt(this._timeZone, hit.item, hit.start, window))
+        .flatMap(hit => occurrencesAt(this.#timeZone, hit.item, hit.start, window))
     )
   }
 }

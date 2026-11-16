@@ -44,10 +44,10 @@ export class CompiledSchedule {
   readonly schedule: DeepReadonly<Schedule>
 
   /** One index per kind of event. Together they hold every event once. */
-  private readonly _indexes: readonly RangeIndex<EventOccurrence>[]
+  readonly #indexes: readonly RangeIndex<EventOccurrence>[]
 
   /** Place of each event in {@link CompiledSchedule.schedule}. */
-  private readonly _positions: ReadonlyMap<DeepReadonly<Event>, number>
+  readonly #positions: ReadonlyMap<DeepReadonly<Event>, number>
 
   // Constructor
 
@@ -66,8 +66,8 @@ export class CompiledSchedule {
     { alreadyNormalized = false }: Readonly<CompiledScheduleOptions> = {}
   ) {
     this.schedule = alreadyNormalized ? schedule : normalizeSchedule(schedule)
-    this._positions = new Map(this.schedule.events.map((event, position) => [event, position]))
-    this._indexes = [
+    this.#positions = new Map(this.schedule.events.map((event, position) => [event, position]))
+    this.#indexes = [
       new OneTimeEventsIndex(this.schedule),
       new FixedPeriodEventsIndex(this.schedule),
       new VariablePeriodEventsIndex(this.schedule),
@@ -118,21 +118,21 @@ export class CompiledSchedule {
 
     const window = QueryWindow.fromRange(start, spanMs)
 
-    return this._indexes
+    return this.#indexes
       .flatMap(index => index.find(window))
       .filter(({ event, startMs }) => event.predicate?.(startMs) ?? true)
-      .sort((lhs, rhs) => this._compare(lhs, rhs))
+      .sort((lhs, rhs) => this.#compare(lhs, rhs))
   }
 
   // - Private
 
-  private _compare(lhs: DeepReadonly<EventOccurrence>, rhs: DeepReadonly<EventOccurrence>): number {
+  #compare(lhs: DeepReadonly<EventOccurrence>, rhs: DeepReadonly<EventOccurrence>): number {
     const byPriority = (rhs.event.priority ?? 0) - (lhs.event.priority ?? 0)
     if (byPriority !== 0) return byPriority
 
     const byStart = lhs.startMs - rhs.startMs
     if (byStart !== 0) return byStart
 
-    return this._positions.get(lhs.event)! - this._positions.get(rhs.event)!
+    return this.#positions.get(lhs.event)! - this.#positions.get(rhs.event)!
   }
 }

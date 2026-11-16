@@ -64,22 +64,22 @@ export class AnchoredIndex<T> implements RangeIndex<AnchoredIndexHit<T>> {
   // Fields
 
   /** Anchors every item repeats from. */
-  private readonly _scale: Readonly<AnchorScale>
+  readonly #scale: Readonly<AnchorScale>
 
   /** Items at least `spacing` long. */
-  private readonly _long: readonly Readonly<Entry<T>>[]
+  readonly #long: readonly Readonly<Entry<T>>[]
 
   /** Items shorter than `spacing`, by offset. Equal offsets keep their input order. */
-  private readonly _short: readonly Readonly<Entry<T>>[]
+  readonly #short: readonly Readonly<Entry<T>>[]
 
   /** Offset of each short entry, for the binary search. */
-  private readonly _shortOffsets: readonly number[]
+  readonly #shortOffsets: readonly number[]
 
   /** Longest duration of short items. */
-  private readonly _maxShortDuration: number
+  readonly #maxShortDuration: number
 
   /** Farthest end of a short item past its anchor. */
-  private readonly _shortReach: number
+  readonly #shortReach: number
 
   // Constructor
 
@@ -116,12 +116,12 @@ export class AnchoredIndex<T> implements RangeIndex<AnchoredIndexHit<T>> {
     const short = entries.filter(entry => entry.duration < spacing)
     short.sort((left, right) => left.offset - right.offset)
 
-    this._scale = scale
-    this._long = entries.filter(entry => entry.duration >= spacing)
-    this._short = short
-    this._shortOffsets = short.map(entry => entry.offset)
-    this._maxShortDuration = short.reduce((max, entry) => Math.max(max, entry.duration), 0)
-    this._shortReach = short.reduce(
+    this.#scale = scale
+    this.#long = entries.filter(entry => entry.duration >= spacing)
+    this.#short = short
+    this.#shortOffsets = short.map(entry => entry.offset)
+    this.#maxShortDuration = short.reduce((max, entry) => Math.max(max, entry.duration), 0)
+    this.#shortReach = short.reduce(
       (max, entry) => Math.max(max, entry.offset + entry.duration),
       Number.NEGATIVE_INFINITY
     )
@@ -143,19 +143,19 @@ export class AnchoredIndex<T> implements RangeIndex<AnchoredIndexHit<T>> {
    * and offset.
    */
   find(window: QueryWindow): AnchoredIndexHit<T>[] {
-    return [...this._findLong(window), ...this._findShort(window)]
+    return [...this.#findLong(window), ...this.#findShort(window)]
   }
 
   // - Private
 
-  private _findLong(window: QueryWindow): AnchoredIndexHit<T>[] {
+  #findLong(window: QueryWindow): AnchoredIndexHit<T>[] {
     const hits: AnchoredIndexHit<T>[] = []
 
-    for (const entry of this._long) {
+    for (const entry of this.#long) {
       const from = window.start - entry.duration - entry.offset
       const to = window.end - entry.offset
 
-      this._eachAnchor(from, to, (anchor, index) => {
+      this.#eachAnchor(from, to, (anchor, index) => {
         const start = anchor + entry.offset
         if (window.meets(start, entry.duration)) hits.push({ item: entry.item, index, start })
       })
@@ -164,19 +164,19 @@ export class AnchoredIndex<T> implements RangeIndex<AnchoredIndexHit<T>> {
     return hits
   }
 
-  private _findShort(window: QueryWindow): AnchoredIndexHit<T>[] {
+  #findShort(window: QueryWindow): AnchoredIndexHit<T>[] {
     const hits: AnchoredIndexHit<T>[] = []
-    const firstOffset = this._shortOffsets[0]
+    const firstOffset = this.#shortOffsets[0]
     if (firstOffset === undefined) return hits
 
-    const from = window.start - this._shortReach
+    const from = window.start - this.#shortReach
     const to = window.end - firstOffset
 
-    this._eachAnchor(from, to, (anchor, index) => {
-      const lower = countAtMost(this._shortOffsets, window.start - this._maxShortDuration - anchor)
-      const upper = countAtMost(this._shortOffsets, window.end - anchor)
+    this.#eachAnchor(from, to, (anchor, index) => {
+      const lower = countAtMost(this.#shortOffsets, window.start - this.#maxShortDuration - anchor)
+      const upper = countAtMost(this.#shortOffsets, window.end - anchor)
 
-      for (const entry of this._short.slice(lower, upper)) {
+      for (const entry of this.#short.slice(lower, upper)) {
         const start = anchor + entry.offset
         if (window.meets(start, entry.duration)) hits.push({ item: entry.item, index, start })
       }
@@ -189,14 +189,10 @@ export class AnchoredIndex<T> implements RangeIndex<AnchoredIndexHit<T>> {
    * Calls `visit` for every anchor from the latest one at or before `from` to
    * the latest one at or before `to`, in order.
    */
-  private _eachAnchor(
-    from: number,
-    to: number,
-    visit: (anchor: number, index: number) => void
-  ): void {
-    const last = this._scale.indexAt(to)
+  #eachAnchor(from: number, to: number, visit: (anchor: number, index: number) => void): void {
+    const last = this.#scale.indexAt(to)
 
-    for (let index = this._scale.indexAt(from); index <= last; index += 1)
-      visit(this._scale.anchorAt(index), index)
+    for (let index = this.#scale.indexAt(from); index <= last; index += 1)
+      visit(this.#scale.anchorAt(index), index)
   }
 }
