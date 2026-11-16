@@ -1,8 +1,8 @@
 import type { DeepReadonly } from "@cutticat/types"
-import type { EventOccurrence, OneTimeEvent, Schedule } from "@/types/index.js"
-import type { QueryWindow } from "../utils/QueryWindow.js"
-import { IntervalIndex } from "./IntervalIndex.js"
-import type { RangeIndex } from "./RangeIndex.js"
+import type { EventOccurrence, OneTimeEvent, Schedule } from "#/types/index.ts"
+import type { QueryWindow } from "../utils/QueryWindow.ts"
+import { IntervalIndex } from "./IntervalIndex.ts"
+import type { RangeIndex } from "./RangeIndex.ts"
 
 /**
  * One-time events in an {@link IntervalIndex}.

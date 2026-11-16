@@ -1,11 +1,11 @@
 import { shortestMonth, year } from "@cutticat/duration-constants"
 import type { DeepReadonly } from "@cutticat/types"
-import type { EventOccurrence, Schedule, VariablePeriodEvent } from "@/types/index.js"
-import { monthAt, monthStart } from "../utils/datetime/month.js"
-import { longestDuration, occurrencesAt, wallWindow } from "../utils/datetime/wall-clock.js"
-import type { QueryWindow } from "../utils/QueryWindow.js"
-import { AnchoredIndex, type AnchorScale } from "./AnchoredIndex.js"
-import type { RangeIndex } from "./RangeIndex.js"
+import type { EventOccurrence, Schedule, VariablePeriodEvent } from "#/types/index.ts"
+import { monthAt, monthStart } from "../utils/datetime/month.ts"
+import { longestDuration, occurrencesAt, wallWindow } from "../utils/datetime/wall-clock.ts"
+import type { QueryWindow } from "../utils/QueryWindow.ts"
+import { AnchoredIndex, type AnchorScale } from "./AnchoredIndex.ts"
+import type { RangeIndex } from "./RangeIndex.ts"
 
 /** Month starts that events count their offsets from. */
 type Anchors = {

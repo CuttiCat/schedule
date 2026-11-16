@@ -1,8 +1,8 @@
 import type { DeepReadonly } from "@cutticat/types"
-import { assertFinite, assertNonnegative, assertPositive } from "../utils/assertions.js"
-import { countAtMost } from "../utils/binary-search.js"
-import type { QueryWindow } from "../utils/QueryWindow.js"
-import type { RangeIndex, RangeIndexOptions } from "./RangeIndex.js"
+import { assertFinite, assertNonnegative, assertPositive } from "../utils/assertions.ts"
+import { countAtMost } from "../utils/binary-search.ts"
+import type { QueryWindow } from "../utils/QueryWindow.ts"
+import type { RangeIndex, RangeIndexOptions } from "./RangeIndex.ts"
 
 /** Anchors on a line, numbered by consecutive integers in increasing order. */
 export type AnchorScale = {

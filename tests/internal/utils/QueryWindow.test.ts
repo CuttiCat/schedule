@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { QueryWindow } from "@/internal/utils/QueryWindow.js"
+import { QueryWindow } from "#/internal/utils/QueryWindow.ts"
 
 test("a point is met from the start up to the exclusive end", () => {
   const point = QueryWindow.fromPoint(10)

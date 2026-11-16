@@ -1,12 +1,12 @@
 import type { DeepReadonly, FullyUndefinable, ReadonlyDate } from "@cutticat/types"
-import { FixedPeriodEventsIndex } from "./internal/indexes/FixedPeriodEventsIndex.js"
-import { OneTimeEventsIndex } from "./internal/indexes/OneTimeEventsIndex.js"
-import type { RangeIndex } from "./internal/indexes/RangeIndex.js"
-import { VariablePeriodEventsIndex } from "./internal/indexes/VariablePeriodEventsIndex.js"
-import { assertFinite, assertNonnegative } from "./internal/utils/assertions.js"
-import { QueryWindow } from "./internal/utils/QueryWindow.js"
-import type { Event, EventOccurrence, Schedule } from "./types/index.js"
-import { normalizeSchedule } from "./normalization.js"
+import { FixedPeriodEventsIndex } from "./internal/indexes/FixedPeriodEventsIndex.ts"
+import { OneTimeEventsIndex } from "./internal/indexes/OneTimeEventsIndex.ts"
+import type { RangeIndex } from "./internal/indexes/RangeIndex.ts"
+import { VariablePeriodEventsIndex } from "./internal/indexes/VariablePeriodEventsIndex.ts"
+import { assertFinite, assertNonnegative } from "./internal/utils/assertions.ts"
+import { QueryWindow } from "./internal/utils/QueryWindow.ts"
+import type { Event, EventOccurrence, Schedule } from "./types/index.ts"
+import { normalizeSchedule } from "./normalization.ts"
 
 /** Options for the {@link CompiledSchedule} constructor. */
 export type CompiledScheduleOptions = FullyUndefinable<{

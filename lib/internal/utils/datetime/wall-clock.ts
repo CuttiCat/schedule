@@ -1,7 +1,7 @@
 import type { DeepReadonly } from "@cutticat/types"
-import type { Event, EventOccurrence } from "@/types/index.js"
-import { QueryWindow } from "../QueryWindow.js"
-import { clockJumps, instantsAtWallTime, wallTimeAt } from "./time-zone.js"
+import type { Event, EventOccurrence } from "#/types/index.ts"
+import { QueryWindow } from "../QueryWindow.ts"
+import { clockJumps, instantsAtWallTime, wallTimeAt } from "./time-zone.ts"
 
 /**
  * Longest duration among `events`, or 0 for none. Pass it to {@link wallWindow}

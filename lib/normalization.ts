@@ -5,9 +5,9 @@ import {
   assertFinite,
   assertMonth,
   assertNonnegative,
-} from "./internal/utils/assertions.js"
-import { monthStart } from "./internal/utils/datetime/month.js"
-import { wrap } from "./internal/utils/math.js"
+} from "./internal/utils/assertions.ts"
+import { monthStart } from "./internal/utils/datetime/month.ts"
+import { wrap } from "./internal/utils/math.ts"
 import type {
   Event,
   EventBase,
@@ -15,7 +15,7 @@ import type {
   OneTimeEvent,
   PeriodicEvent,
   Schedule,
-} from "./types/index.js"
+} from "./types/index.ts"
 
 /** Length of each fixed period. */
 const fixedPeriodLengths: Readonly<Record<FixedRepeat, number>> = {

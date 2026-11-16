@@ -1,7 +1,7 @@
 import assert from "node:assert"
 import { test } from "node:test"
 import { hour, minute } from "@cutticat/duration-constants"
-import { clockJumps, instantsAtWallTime, wallTimeAt } from "@/internal/utils/datetime/time-zone.js"
+import { clockJumps, instantsAtWallTime, wallTimeAt } from "#/internal/utils/datetime/time-zone.ts"
 
 test("wallTimeAt shifts an instant by the zone offset", () => {
   const instant = Date.parse("2026-01-05T10:00:00.000Z")

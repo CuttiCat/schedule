@@ -5,9 +5,9 @@ import {
   AnchoredIndex,
   type AnchoredIndexHit,
   type AnchorScale,
-} from "@/internal/indexes/AnchoredIndex.js"
-import { QueryWindow } from "@/internal/utils/QueryWindow.js"
-import { seededIntegers } from "../random.js"
+} from "#/internal/indexes/AnchoredIndex.ts"
+import { QueryWindow } from "#/internal/utils/QueryWindow.ts"
+import { seededIntegers } from "../random.ts"
 
 // Types
 

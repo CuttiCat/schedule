@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { monthAt, monthStart } from "@/internal/utils/datetime/month.js"
+import { monthAt, monthStart } from "#/internal/utils/datetime/month.ts"
 
 test("monthAt counts months from January 1970", () => {
   assert.strictEqual(monthAt(Date.parse("1970-01-01T00:00:00.000Z")), 0)

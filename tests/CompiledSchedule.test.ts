@@ -1,8 +1,8 @@
 import assert from "node:assert"
 import { test } from "node:test"
 import { hour } from "@cutticat/duration-constants"
-import { CompiledSchedule } from "@/CompiledSchedule.js"
-import type { Schedule } from "@/types/index.js"
+import { CompiledSchedule } from "#/CompiledSchedule.ts"
+import type { Schedule } from "#/types/index.ts"
 
 test("results follow priority, then start time, then place in the schedule", () => {
   const compiled = new CompiledSchedule({

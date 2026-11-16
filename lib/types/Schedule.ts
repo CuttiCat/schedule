@@ -1,4 +1,4 @@
-import type { Event } from "./Event.js"
+import type { Event } from "./Event.ts"
 
 /**
  * A list of events in one time zone.

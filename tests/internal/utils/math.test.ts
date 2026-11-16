@@ -1,6 +1,6 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { wrap } from "@/internal/utils/math.js"
+import { wrap } from "#/internal/utils/math.ts"
 
 test("wrap folds a number into [0, period)", () => {
   assert.strictEqual(wrap(250, 100), 50)

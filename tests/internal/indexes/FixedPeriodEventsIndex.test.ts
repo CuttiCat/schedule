@@ -1,9 +1,9 @@
 import assert from "node:assert"
 import { test } from "node:test"
 import { day, hour, minute, second } from "@cutticat/duration-constants"
-import { FixedPeriodEventsIndex } from "@/internal/indexes/FixedPeriodEventsIndex.js"
-import type { Schedule } from "@/types/index.js"
-import { windowAt } from "../window-at.js"
+import { FixedPeriodEventsIndex } from "#/internal/indexes/FixedPeriodEventsIndex.ts"
+import type { Schedule } from "#/types/index.ts"
+import { windowAt } from "../window-at.ts"
 
 test("a daily event covers its half-open local hour", () => {
   const indexed = new FixedPeriodEventsIndex({

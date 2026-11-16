@@ -1,5 +1,5 @@
 import type { FullyUndefinable } from "@cutticat/types"
-import type { Repeat } from "./Repeat.js"
+import type { Repeat } from "./Repeat.ts"
 
 // Full
 

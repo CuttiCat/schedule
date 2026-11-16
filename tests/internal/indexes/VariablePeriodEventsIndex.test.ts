@@ -2,9 +2,9 @@ import assert from "node:assert"
 import { test } from "node:test"
 import { day, hour, minute } from "@cutticat/duration-constants"
 import type { DeepReadonly } from "@cutticat/types"
-import { VariablePeriodEventsIndex } from "@/internal/indexes/VariablePeriodEventsIndex.js"
-import type { VariablePeriodEvent } from "@/types/index.js"
-import { windowAt } from "../window-at.js"
+import { VariablePeriodEventsIndex } from "#/internal/indexes/VariablePeriodEventsIndex.ts"
+import type { VariablePeriodEvent } from "#/types/index.ts"
+import { windowAt } from "../window-at.ts"
 
 // Tests
 

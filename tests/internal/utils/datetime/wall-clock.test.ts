@@ -1,9 +1,9 @@
 import assert from "node:assert"
 import { test } from "node:test"
 import { hour, minute } from "@cutticat/duration-constants"
-import { wallWindow, longestDuration, occurrencesAt } from "@/internal/utils/datetime/wall-clock.js"
-import { QueryWindow } from "@/internal/utils/QueryWindow.js"
-import type { OneTimeEvent } from "@/types/index.js"
+import { wallWindow, longestDuration, occurrencesAt } from "#/internal/utils/datetime/wall-clock.ts"
+import { QueryWindow } from "#/internal/utils/QueryWindow.ts"
+import type { OneTimeEvent } from "#/types/index.ts"
 
 test("wallWindow moves the window to the local clock", () => {
   const start = Date.parse("2026-01-05T10:00:00.000Z")

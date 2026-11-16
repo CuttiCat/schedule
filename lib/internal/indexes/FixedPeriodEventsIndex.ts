@@ -1,10 +1,10 @@
 import { day, hour, minute, week } from "@cutticat/duration-constants"
 import type { DeepReadonly } from "@cutticat/types"
-import type { EventOccurrence, FixedPeriodEvent, FixedRepeat, Schedule } from "@/types/index.js"
-import { longestDuration, occurrencesAt, wallWindow } from "../utils/datetime/wall-clock.js"
-import type { QueryWindow } from "../utils/QueryWindow.js"
-import { AnchoredIndex, type AnchorScale } from "./AnchoredIndex.js"
-import type { RangeIndex } from "./RangeIndex.js"
+import type { EventOccurrence, FixedPeriodEvent, FixedRepeat, Schedule } from "#/types/index.ts"
+import { longestDuration, occurrencesAt, wallWindow } from "../utils/datetime/wall-clock.ts"
+import type { QueryWindow } from "../utils/QueryWindow.ts"
+import { AnchoredIndex, type AnchorScale } from "./AnchoredIndex.ts"
+import type { RangeIndex } from "./RangeIndex.ts"
 
 /** A minute, an hour, a day, or a week on the local clock. */
 type Period = {

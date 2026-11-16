@@ -1,9 +1,9 @@
 import assert from "node:assert"
 import { test } from "node:test"
 import { hour } from "@cutticat/duration-constants"
-import { OneTimeEventsIndex } from "@/internal/indexes/OneTimeEventsIndex.js"
-import type { Schedule } from "@/types/index.js"
-import { windowAt } from "../window-at.js"
+import { OneTimeEventsIndex } from "#/internal/indexes/OneTimeEventsIndex.ts"
+import type { Schedule } from "#/types/index.ts"
+import { windowAt } from "../window-at.ts"
 
 test("a one-time event covers the half-open interval", () => {
   const indexed = new OneTimeEventsIndex({

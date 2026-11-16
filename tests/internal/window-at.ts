@@ -1,4 +1,4 @@
-import { QueryWindow } from "@/internal/utils/QueryWindow.js"
+import { QueryWindow } from "#/internal/utils/QueryWindow.ts"
 
 /**
  * Query window that starts at `instant` and lasts `spanMs`.

@@ -1,7 +1,7 @@
 import assert from "node:assert"
 import { test } from "node:test"
-import { countAtMost } from "@/internal/utils/binary-search.js"
-import { seededIntegers } from "../random.js"
+import { countAtMost } from "#/internal/utils/binary-search.ts"
+import { seededIntegers } from "../random.ts"
 
 test("countAtMost counts the numbers at most the value", () => {
   assert.strictEqual(countAtMost([], 5), 0)

@@ -1,5 +1,5 @@
 import type { DeepReadonly } from "@cutticat/types"
-import type { Event } from "./Event.js"
+import type { Event } from "./Event.ts"
 
 /**
  * One hit from {@link CompiledSchedule.getEvents}.

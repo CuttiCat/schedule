@@ -1,5 +1,5 @@
 import type { DeepReadonly } from "@cutticat/types"
-import type { QueryWindow } from "../utils/QueryWindow.js"
+import type { QueryWindow } from "../utils/QueryWindow.ts"
 
 /**
  * Items for a {@link RangeIndex}. Each item spans

@@ -1,8 +1,8 @@
 import assert from "node:assert"
 import { test } from "node:test"
 import { day, hour, minute, second } from "@cutticat/duration-constants"
-import { normalizeSchedule } from "@/normalization.js"
-import type { Schedule } from "@/types/index.js"
+import { normalizeSchedule } from "#/normalization.ts"
+import type { Schedule } from "#/types/index.ts"
 
 test("a negative duration is rejected and the start stays put", () => {
   const schedule: Schedule = {

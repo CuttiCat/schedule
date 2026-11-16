@@ -1,8 +1,8 @@
 import type { DeepReadonly } from "@cutticat/types"
-import { assertFinite, assertNonnegative } from "../utils/assertions.js"
-import { countAtMost } from "../utils/binary-search.js"
-import type { QueryWindow } from "../utils/QueryWindow.js"
-import type { RangeIndex, RangeIndexOptions } from "./RangeIndex.js"
+import { assertFinite, assertNonnegative } from "../utils/assertions.ts"
+import { countAtMost } from "../utils/binary-search.ts"
+import type { QueryWindow } from "../utils/QueryWindow.ts"
+import type { RangeIndex, RangeIndexOptions } from "./RangeIndex.ts"
 
 /** Options for {@link IntervalIndex}. */
 export type IntervalIndexOptions<T> = RangeIndexOptions<T>

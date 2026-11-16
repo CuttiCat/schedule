@@ -1,9 +1,9 @@
 import assert from "node:assert"
 import { test } from "node:test"
 import type { DeepReadonly } from "@cutticat/types"
-import { IntervalIndex } from "@/internal/indexes/IntervalIndex.js"
-import { QueryWindow } from "@/internal/utils/QueryWindow.js"
-import { seededIntegers } from "../random.js"
+import { IntervalIndex } from "#/internal/indexes/IntervalIndex.ts"
+import { QueryWindow } from "#/internal/utils/QueryWindow.ts"
+import { seededIntegers } from "../random.ts"
 
 // Types
 

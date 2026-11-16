@@ -63,7 +63,7 @@ has a duration. Priority is optional. Built as an ESM module via tsdown. Source 
           half-open range, plus a month from 1 to 12
         - `binary-search.ts` — `countAtMost` over a sorted array
         - `math.ts` — `wrap`, which folds a number into a period
-  - `tests/` — Node.js test runner via `tsx`, mirrors `lib/`
+  - `tests/` — Node.js test runner on native type stripping, mirrors `lib/`
     - `CompiledSchedule.test.ts`
     - `normalization.test.ts`
     - `internal/` — one `*.test.ts` per module in `lib/internal/`, plus helpers
@@ -87,23 +87,26 @@ has a duration. Priority is optional. Built as an ESM module via tsdown. Source 
   - `.markdownlint.json`
   - `.editorconfig`
   - `.gitignore`
-  - `.cursorignore`
   - `.gitattributes`
   - `.vscode/`
     - `settings.json` — shared editor settings
-    - `extensions.json` — recommended VS Code / Cursor extensions
+    - `extensions.json` — recommended VS Code extensions
   - `LICENSE.txt`
   - `README.md`
 
 ## Configuration
 
-- **tsconfig.json** — TypeScript for `lib/` and `tests/`; path alias `@/*` →
-  `./lib/*`
-- **tsconfig.build.json** — extends tsconfig, `lib/` only for production build
+- **package.json** `imports` — subpath import `#/*` → `./lib/*`; tests import the code under
+  test through it
+- **tsconfig.json** — TypeScript 7 for `lib/` and `tests/`; `.ts` import extensions and erasable
+  syntax only, so Node.js runs the sources as is; `lib` matches the `engines.node` floor
+- **tsconfig.build.json** — extends tsconfig, `lib/` only for production build, with
+  `isolatedDeclarations`
 - **tsdown.config.ts** — entry `lib/index.ts`, output `dist/`, ESM + `.d.ts`
-- **biome.json** — lint and format
+- **biome.json** — lint and format (Markdown formatter off)
+- **pnpm-workspace.yaml** — pnpm dependency permissions; tsdown agent skills are denied
 - **.markdownlint.json** — Markdown line length **100** (MD013); see
   [STYLE_GUIDE.md](STYLE_GUIDE.md#markdown)
-- **.vscode/settings.json** — shared VS Code / Cursor settings
-- **.vscode/extensions.json** — Biome + markdownlint recommendations
+- **.vscode/settings.json** — shared VS Code settings
+- **.vscode/extensions.json** — Biome, markdownlint and TypeScript 7 recommendations
 - **gitflic-ci.yaml** — lint → test/build → publish on git tag
