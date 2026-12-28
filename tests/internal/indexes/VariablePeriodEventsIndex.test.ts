@@ -1,4 +1,4 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import { day, hour, minute } from "@cutticat/duration-constants"
 import type { DeepReadonly } from "@cutticat/types"

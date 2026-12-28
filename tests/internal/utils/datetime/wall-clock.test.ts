@@ -1,7 +1,7 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import { hour, minute } from "@cutticat/duration-constants"
-import { wallWindow, longestDuration, occurrencesAt } from "#/internal/utils/datetime/wall-clock.ts"
+import { longestDuration, occurrencesAt, wallWindow } from "#/internal/utils/datetime/wall-clock.ts"
 import { QueryWindow } from "#/internal/utils/QueryWindow.ts"
 import type { OneTimeEvent } from "#/types/index.ts"
 

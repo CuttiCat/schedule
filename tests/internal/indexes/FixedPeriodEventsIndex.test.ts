@@ -1,4 +1,4 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import { day, hour, minute, second } from "@cutticat/duration-constants"
 import { FixedPeriodEventsIndex } from "#/internal/indexes/FixedPeriodEventsIndex.ts"

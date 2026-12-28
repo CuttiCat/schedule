@@ -1,4 +1,4 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import { countAtMost } from "#/internal/utils/binary-search.ts"
 import { seededIntegers } from "../random.ts"

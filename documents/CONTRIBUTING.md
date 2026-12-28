@@ -96,19 +96,19 @@ for this repository.
 Follow [STYLE_GUIDE.md](./STYLE_GUIDE.md). Highlights:
 
 - English only in human-readable text
-- Biome for formatting and linting (`pnpm run lint`)
+- Biome for formatting, linting and import order (`pnpm run lint:fix`)
 - `type` over `interface` (except declaration merging)
 - Prefer `undefined` over `null`
 - Use utilities from `@cutticat/types` (`DeepReadonly`, `FullyUndefinable`, etc.) when the package
   already depends on it
 
-When unsure, match the surrounding code in the package.
+Where the guide is silent, match the surrounding code in the package.
 
 ## Tests
 
 Not every package has tests yet. When tests exist:
 
-- Use Node.js built-in `node:test` and `node:assert`, or compile-time checks — see
+- Use Node.js built-in `node:test` and `node:assert/strict`, or compile-time checks — see
   [STYLE_GUIDE.md](./STYLE_GUIDE.md#tests) and [STRUCTURE.md](./STRUCTURE.md)
 - Place files under `tests/` as `*.test.ts`
 - Write test descriptions in English
@@ -174,8 +174,9 @@ Packages follow [Semantic Versioning](https://semver.org/):
 | New backward-compatible feature | **minor** |
 | Bug fix, internal refactor, docs | **patch** |
 
-Releases are published to npmjs by maintainers when a **git tag** matching the package version is
-pushed (e.g. `1.2.3`). CI runs lint, test (when configured), build, and publish.
+Releases are published to npmjs by maintainers: they push a **git tag** matching the package
+version (e.g. `1.2.3`, no `v` prefix) and start a pipeline on it by hand, since GitFlic does not
+start one on a tag push. CI runs lint, test (when configured), build, and publish.
 
 If your change affects multiple `@cutticat/*` packages, mention that in the PR — dependent packages
 may need coordinated releases.

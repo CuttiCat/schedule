@@ -1,4 +1,4 @@
-import assert from "node:assert"
+import assert from "node:assert/strict"
 import { test } from "node:test"
 import { hour, minute } from "@cutticat/duration-constants"
 import { clockJumps, instantsAtWallTime, wallTimeAt } from "#/internal/utils/datetime/time-zone.ts"
